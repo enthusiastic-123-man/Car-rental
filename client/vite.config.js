@@ -4,8 +4,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-export default defineConfig({
-  base: '/Car-rental/',
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/Car-rental/' : '/',
   plugins: [react(), tailwindcss()],
   server: {
     port: 5174,
@@ -14,4 +14,4 @@ export default defineConfig({
       "/api": "http://localhost:5000",
     },
   },
-})
+}))
